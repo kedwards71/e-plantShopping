@@ -289,7 +289,8 @@ function ProductList({ onHomeClick }) {
                 <div className="product-grid">
                     {plantsArray.map((plants,index)=>(
                         <div key={index}>
-                            <h2>{plants.category}</h2>
+                            
+                            <h1>{plants.category}</h1>
                             <ul className='product-list'>
                                 {plants.plants.map((plant,idx) => (
                                     <div className='product-card' key={idx}>
@@ -298,8 +299,8 @@ function ProductList({ onHomeClick }) {
                                         <h3 className='product-title'>{plant.name}</h3>
                                         <p className='product-description'>{plant.description}</p>
                                         <p className='product-cost'>{plant.cost}</p>
-                                        {addedToCart[plant.name] ? 'True' : 'False'}
-                                        <button className='product-button' onClick={()=> handleAddToCart(plant)}>Add to Cart</button>
+                                        {addedToCart[plant.name] ? <button className='product-button added-to-cart' >Added to Cart</button>: 
+                                        <button className='product-button' onClick={()=> handleAddToCart(plant)}>Add to Cart</button>}
                                     </li>
                                     </div>
                                 ))}
